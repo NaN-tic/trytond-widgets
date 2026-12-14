@@ -10,10 +10,12 @@ class _WidgetValidator:
 
     def _prepare_tree(self, tree):
         tree = etree.fromstring(etree.tostring(tree))
-        widgets = ' or '.join(f'@widget="{widget}"' for widget in self._widgets)
-        for field in tree.xpath(f'.//field[{widgets}]'):
-            field.set('widget', 'text')
-            field.attrib.pop('language', None)
+        for field in tree.iter('field'):
+            widget = field.get('widget')
+            if widget in self._widgets:
+                field.set('widget', 'text')
+                if widget in {'block', 'code'}:
+                    field.attrib.pop('language', None)
         return tree
 
     def _validate_tree(self, tree, method):
@@ -42,13 +44,21 @@ class View(metaclass=PoolMeta):
     __name__ = 'ir.ui.view'
 
     @classmethod
+    def get_custom_widgets(cls):
+        """Return additional form widget names accepted by the validator."""
+        return {'block', 'code'}
+
+    @classmethod
     def _validator(cls, type_):
         validator = super()._validator(type_)
-        widgets = set()
-        if type_ in {'form', 'list-form'}:
-            widgets.update({'block', 'code'})
-        if widgets and not isinstance(validator, _WidgetValidator):
-            validator = _WidgetValidator(validator, widgets)
-            key = (cls.__name__, type_)
-            validator = cls._get_validator_cache.set(key, validator)
-        return validator
+        if type_ not in {'form', 'list-form'}:
+            return validator
+        # Another module may have cached its own wrapper around ours.
+        current = validator
+        while hasattr(current, '_validator'):
+            if isinstance(current, _WidgetValidator):
+                return validator
+            current = current._validator
+        validator = _WidgetValidator(validator, cls.get_custom_widgets())
+        key = (cls.__name__, type_)
+        return cls._get_validator_cache.set(key, validator)
