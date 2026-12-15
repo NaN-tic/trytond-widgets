@@ -1,18 +1,19 @@
 from lxml import etree
 
-from trytond.pool import PoolMeta
+from trytond.pool import Pool, PoolMeta
 
 
 class _WidgetValidator:
-    def __init__(self, validator, widgets):
+    def __init__(self, validator):
         self._validator = validator
-        self._widgets = widgets
 
     def _prepare_tree(self, tree):
+        # Modules can extend ir.ui.view after the validator has been cached.
+        widgets = Pool().get('ir.ui.view').get_custom_widgets()
         tree = etree.fromstring(etree.tostring(tree))
         for field in tree.iter('field'):
             widget = field.get('widget')
-            if widget in self._widgets:
+            if widget in widgets:
                 field.set('widget', 'text')
                 if widget in {'block', 'code'}:
                     field.attrib.pop('language', None)
@@ -59,6 +60,6 @@ class View(metaclass=PoolMeta):
             if isinstance(current, _WidgetValidator):
                 return validator
             current = current._validator
-        validator = _WidgetValidator(validator, cls.get_custom_widgets())
+        validator = _WidgetValidator(validator)
         key = (cls.__name__, type_)
         return cls._get_validator_cache.set(key, validator)
