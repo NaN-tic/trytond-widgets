@@ -1,0 +1,23 @@
+#
+msgid ""
+msgstr "Content-Type: text/plain; charset=utf-8\n"
+
+msgctxt "model:ir.message,text:msg_invalid_decrypted_field_name"
+msgid "The field \"%(field)s\" must end with \"_decrypted\"."
+msgstr "El nom del camp \"%(field)s\" ha d'acabar en \"_decrypted\"."
+
+msgctxt "model:ir.message,text:msg_invalid_fernet_token"
+msgid ""
+"The encrypted value for \"%(field)s\" can not be decrypted with the current "
+"Fernet key."
+msgstr ""
+"No es pot desxifrar el valor xifrat del camp \"%(field)s\" amb la clau de "
+"Fernet actual."
+
+msgctxt "model:ir.message,text:msg_missing_fernet_key"
+msgid "Missing Fernet key."
+msgstr "Falta la clau de Fernet."
+
+msgctxt "model:ir.message,text:msg_unknown_decrypted_field"
+msgid "The field \"%(field)s\" is not defined on the model."
+msgstr "El camp \"%(field)s\" no està definit en el model."

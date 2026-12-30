@@ -1,0 +1,23 @@
+#
+msgid ""
+msgstr "Content-Type: text/plain; charset=utf-8\n"
+
+msgctxt "model:ir.message,text:msg_invalid_decrypted_field_name"
+msgid "The field \"%(field)s\" must end with \"_decrypted\"."
+msgstr "El nombre del campo \"%(field)s\" debe terminar en \"_decrypted\"."
+
+msgctxt "model:ir.message,text:msg_invalid_fernet_token"
+msgid ""
+"The encrypted value for \"%(field)s\" can not be decrypted with the current "
+"Fernet key."
+msgstr ""
+"No se puede descifrar el valor cifrado del campo \"%(field)s\" con la clave "
+"de Fernet actual."
+
+msgctxt "model:ir.message,text:msg_missing_fernet_key"
+msgid "Missing Fernet key."
+msgstr "Falta la clave de Fernet."
+
+msgctxt "model:ir.message,text:msg_unknown_decrypted_field"
+msgid "The field \"%(field)s\" is not defined on the model."
+msgstr "El campo \"%(field)s\" no está definido en el modelo."
