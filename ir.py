@@ -13,6 +13,9 @@ class _WidgetValidator:
         tree = etree.fromstring(etree.tostring(tree))
         for field in tree.iter('field'):
             widget = field.get('widget')
+            if (widget == 'document'
+                    and field.get('inherit_theme') in {'0', '1'}):
+                del field.attrib['inherit_theme']
             if widget in widgets:
                 field.set('widget', 'text')
                 if widget in {'block', 'code'}:
