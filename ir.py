@@ -14,6 +14,9 @@ class _WidgetValidator:
         for field in tree.xpath(f'.//field[{widgets}]'):
             field.set('widget', 'text')
             field.attrib.pop('language', None)
+        for field in tree.xpath('.//field[@widget="document"]'):
+            if field.get('inherit_theme') in {'0', '1'}:
+                del field.attrib['inherit_theme']
         return tree
 
     def _validate_tree(self, tree, method):
